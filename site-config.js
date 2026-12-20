@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   inpulsoWhatsapp: '523324453536',
   whatsappMessage: "Hi Alessandro, I'd like to discuss a project.",
   calendly: 'https://calendly.com/alessandrogayttan/15min',
-  linkedin: 'https://www.linkedin.com/in/alessandrogayttan',
+  linkedin: 'https://www.linkedin.com/in/alessandro-gaytan-968312447/',
   github: 'https://github.com/alessandrogayttan',
   domain: 'alessandrogayttan.github.io',
 };
