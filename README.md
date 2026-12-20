@@ -1,56 +1,33 @@
-# Henrri Alessandro Gaytán Cardenas — Portfolio
+# Alessandro Gaytán · Full-stack developer
 
-Career-focused portfolio: full-stack development, applied AI, and automation. Built as a lightweight static site on GitHub Pages.
+I build appointment and enrollment systems in Python, PHP and JavaScript. I also evaluate AI assistants that interact with external tools.
 
-**Live:** [alessandrogayttan.github.io](https://alessandrogayttan.github.io)
+[Portfolio](https://alessandrogayttan.github.io/) · [Professional profile](https://alessandrogayttan.github.io/resume.html) · [Discuss a project](mailto:alessandrogayttan@gmail.com)
 
-## Pages
+## Explore the work
 
-| Page | URL |
-|------|-----|
-| Home | `/index.html` |
-| About | `/about.html` |
-| Inpulso case study | `/case-inpulso.html` |
-| Campus project | `/#biblioteca` |
-| Alessia case study | `/case-alessia.html` |
-| Printable professional profile | `/resume.html` |
+| Project | What to try | Scope |
+| --- | --- | --- |
+| [Inpulso 43](https://inpulso43.com/campus) | Find a workshop by topic and open the course page. | Public campus |
+| [Alessia](https://alessandrogayttan.github.io/case-alessia.html#demo) | Switch between appointment, workshop and staff handoff conversations. | Illustrative walkthrough, private implementation |
+| [Agent Reliability Lab](https://alessandrogayttan.github.io/agent-lab/) | Compare two policies on a duplicate webhook. | [Independent simulator and CLI](agent-lab/) |
+| [Group transfer](https://alessandrogayttan.github.io/demo/?lang=en) | Change a booking without losing the deposit. | [Browser prototype](demo/) |
+| [School enrollment](https://alessandrogayttan.github.io/demo/?caso=escuela&lang=en) | Pick two workshop days and download attendance lists. | [Browser prototype](demo/) |
 
-## Design and interactions
+The booking prototypes use sample records, run in memory and make no reservations, charges or external API calls. The Spanish and English interfaces share the same rules. The public repository contains only the demonstration code for those flows. Customer records and private integrations are excluded.
 
-The shared `glass.css` layer supplies an obsidian, steel-blue, and optical-glass visual identity. The homepage hero uses a static monogram. Glass surfaces use layered highlights, inset edges, and backdrop blur, with a solid fallback. The pause control and reduced-motion preference limit interface motion.
+## Local preview and tests
 
-Alessia is presented as Inpulso 43's AI assistant on WhatsApp. Its homepage and case-study demos contain clearly labeled, local illustrative conversations for appointments, workshops, and human support. They do not call the assistant API, process patient information, or claim to show actual conversations. The real WhatsApp button uses the contact number published by Inpulso 43 and opens a prefilled draft without sending it. Personal opportunity CTAs use Henrri Alessandro's email and personal WhatsApp (+52 33 2650 5999). The Inpulso business number remains separate for Alessia.
+Serve the repository root with Python 3. The tests use the built-in Node.js 20+ test runner and have no third-party dependencies.
 
-`studio.js` provides progressive enhancement, accessible mobile navigation, scroll reveals, motion controls, architecture interactions, and the conversation examples. Content remains readable without JavaScript.
-
-`styles.css` retains the underlying layout rules for existing case studies. The former `script.js` is retained for history but is no longer loaded by the pages. There are no framework or build dependencies.
-
-## Local preview
-
-Run `python -m http.server 8765 --bind 127.0.0.1` from this directory, then open `http://127.0.0.1:8765`.
-
-Use the résumé page's Print / Save as PDF button for a single-column, text-based professional profile. The current Google DeepMind AI Developer L3 role was supplied by Alessandro. Start dates, responsibilities, education, and impact metrics have not been added without his input.
-
-## Validation of this revision
-
-Browser checks covered all five pages at 320, 390, 768, and 1440 pixels: no horizontal overflow, missing images, or JavaScript errors. Internal paths and anchors were checked. Mobile menu opening, link dismissal, Escape, architecture selection, motion pause, reduced motion, and no-JavaScript content visibility were verified. Both WhatsApp demos were checked for scenario changes, selected states, disclosure, and correct external destination. Inpulso website screenshots have been removed from the Alessia case study. The printed profile was rendered and visually reviewed as one A4 page. These checks are not a full accessibility audit or production performance benchmark.
-
-## Content maintenance
-
-Project descriptions are based on the existing portfolio. The scheduler deployment tradeoff in the Alessia case study is supported by its public repository README. Public source availability is described accurately without asserting an open-source license. Testimonials without verified attribution have been removed from this version. Confirm employment history, education, quantified outcomes, language proficiency, and LinkedIn details before adding them.
-
-## Customize (see DOMAIN-SETUP.md)
-
-1. **`site-config.js`** — WhatsApp, Calendly, LinkedIn, email
-2. **`assets/photo.jpg`** — Your professional headshot
-3. **`CNAME`** — When you buy a custom domain
-
-## Refresh screenshots
-
-```bash
-python scripts/capture-screenshots.py
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+# In a second terminal
+node --test agent-lab/tests/*.test.mjs demo/*.test.mjs
 ```
 
-Requires: `python -m pip install playwright && python -m playwright install chromium`
+Open [the local portfolio](http://127.0.0.1:8765) or [the booking demos](http://127.0.0.1:8765/demo/). The live system would also need server-side authorization, persistence and transactional seat allocation.
 
-© 2026 Henrri Alessandro Gaytán Cardenas
+## Maintenance
+
+The portfolio runs on GitHub Pages. See [domain setup](DOMAIN-SETUP.md) and [lab documentation](agent-lab/README.md). Keep personal contact details separate from the public business channel in the Alessia walkthrough.
